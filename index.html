@@ -144,12 +144,12 @@
           <g class="iris" clip-path="url(#lens)">
             <circle class="hole" r="46"/>
             <text class="peek" text-anchor="middle" dominant-baseline="central">FOTOS</text>
-            <g><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
-            <g transform="rotate(60)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
-            <g transform="rotate(120)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
-            <g transform="rotate(180)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
-            <g transform="rotate(240)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
-            <g transform="rotate(300)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
+            <g transform="rotate(60)"><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
+            <g transform="rotate(120)"><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
+            <g transform="rotate(180)"><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
+            <g transform="rotate(240)"><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
+            <g transform="rotate(300)"><path class="blade" d="M20.78,-36L-179.22,-36L-79.22,-209.21Z"/></g>
           </g>
         </svg>
       </a>
@@ -176,9 +176,9 @@
   // Aperture: 6 identical blades, each = half-plane i minus half-plane i+1, so they tile as a pinwheel
   // around a regular hexagon of apothem g (0 = closed). Each blade is a triangle with its tip on a hex vertex.
   const blades = gsap.utils.toArray('.blade');
-  // Touch screens have no hover to reveal the word, so there the lens rests fully open showing "FOTOS"
+  // Lens rests open showing "FOTOS" on every device; hover opens it a bit wider
   const isTouch = matchMedia('(hover: none)').matches;
-  const OPEN = 36, REST = isTouch ? OPEN : 14;
+  const REST = 36, OPEN = 40;
   const aperture = { g: REST };
   const drawIris = () => {
     const x = aperture.g * 0.57735, y = -aperture.g;
@@ -187,7 +187,7 @@
   };
   const iris = (gap, duration = .7, ease = 'power3.out') =>
     gsap.to(aperture, { g: gap, duration, ease, overwrite: true, onUpdate: drawIris });
-  drawIris(); // apply REST (open on touch) even when motion is reduced
+  drawIris(); // apply REST even when motion is reduced
 
   // Shutter click works with or without motion: link opens natively in a new tab, we just add the flash.
   const shutter = document.querySelector('.shutter');
