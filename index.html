@@ -85,8 +85,8 @@
   @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
     main{grid-template-columns:1fr;align-content:center;gap:clamp(18px,4vh,40px)}
     .shutter{justify-self:center;--s:min(48vw,26vh)}
-    header{flex-direction:column;align-items:flex-start;gap:.6em}
-    .meta{text-align:left;color:#fff;text-shadow:0 1px 8px rgba(25,20,60,.4)}
+    header{flex-direction:column;align-items:flex-start;gap:.6em;color:var(--ink)}
+    .meta{text-align:left;color:var(--ink);font-weight:600}
     .sub{color:#2a2b4c;text-shadow:none} /* on phones the paragraph sits on the gold area */
     .giant{font-size:min(70vh,110vw);right:-8vw}
     .b3{right:-38vmax;top:-40vmax} /* keep the indigo blob in the corner so it doesn't drift under the text */
