@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c2252">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<title>Dream Factory 25 anos — Que noite.</title>
+<meta name="description" content="Obrigado por celebrar os 25 anos da Dream Factory com a gente. Reviva a noite nas fotos.">
+<!-- Prévia de compartilhamento (WhatsApp, LinkedIn, Facebook…). Troque SEU-DOMINIO pelo endereço final do site (2 lugares). -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<meta property="og:title" content="Dream Factory 25 anos — Que noite.">
+<meta property="og:description" content="Obrigado por celebrar com a gente. Reviva a noite: as fotos da festa já estão no ar.">
+<meta property="og:image" content="https://SEU-DOMINIO/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Que noite. Dream Factory 25 anos">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200..900&display=swap" rel="stylesheet">
+<script>
+  // Hide content until GSAP plays the intro (only when motion is allowed)
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('js');
+    setTimeout(() => document.documentElement.classList.remove('js'), 4000); // safety net if scripts fail
+  }
+</script>
+<style>
+  :root{--gold:#e3ad48;--cream:#f6e6cc;--indigo:#4b4f9a;--navy:#1c2252;--tan:#e2d0b4;--ink:#0b1aa0}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:"Outfit",system-ui,sans-serif;color:#fff;background:var(--navy);-webkit-font-smoothing:antialiased}
+
+  /* ---------- KV background ---------- */
+  .bg{position:fixed;top:0;right:0;bottom:0;left:0;overflow:hidden;background:linear-gradient(115deg,#7a4f27 0%,#c08a3c 32%,#6a6aa6 60%,#262b5c 100%)}
+  .blobs{position:absolute;top:-10%;right:-10%;bottom:-10%;left:-10%}
+  .blob{position:absolute;border-radius:50%;will-change:transform}
+  .b1{width:75vmax;height:75vmax;left:-22vmax;top:-28vmax;background:radial-gradient(circle,#f0bd55 0%,#c27f2f 50%,transparent 70%)}
+  .b2{width:30vmax;height:130vmax;left:40%;top:-35vmax;background:radial-gradient(ellipse,#fff6e8 0%,#f1d6ad 40%,transparent 70%);transform:rotate(-35deg)}
+  .b3{width:60vmax;height:60vmax;right:-20vmax;top:-25vmax;background:radial-gradient(circle,#5a5fb0 0%,#3b3f80 55%,transparent 70%)}
+  .b4{width:55vmax;height:55vmax;right:-15vmax;bottom:-25vmax;background:radial-gradient(circle,#4a68c4 0%,#2e3f8a 55%,transparent 70%)}
+  .b5{width:60vmax;height:60vmax;left:-30vmax;bottom:-45vmax;background:radial-gradient(circle,#20295e 0%,#1b2150 50%,transparent 70%)}
+  .glow{position:fixed;left:0;top:0;width:45vmax;height:45vmax;border-radius:50%;pointer-events:none;
+        background:radial-gradient(circle,rgba(255,244,225,.45),transparent 65%);mix-blend-mode:soft-light;margin:-22.5vmax 0 0 -22.5vmax}
+  .grain{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
+        background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .giant{position:fixed;right:-3vw;bottom:-16vh;font-size:min(98vh,72vw);font-weight:900;line-height:.8;letter-spacing:-.07em;
+        color:rgba(255,255,255,.42);-webkit-mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.08) 80%);mask-image:linear-gradient(180deg,#000 10%,rgba(0,0,0,.08) 80%);
+        pointer-events:none;-webkit-user-select:none;user-select:none} /* no text-stroke: Outfit's variable glyphs have overlapping contours */
+  .flash{position:fixed;top:0;right:0;bottom:0;left:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+
+  /* ---------- layout ---------- */
+  .stage{position:relative;z-index:2;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;padding:max(clamp(18px,3.2vw,44px),env(safe-area-inset-top)) max(clamp(18px,4vw,64px),env(safe-area-inset-right)) 0 max(clamp(18px,4vw,64px),env(safe-area-inset-left))}
+  .js .stage{visibility:hidden}
+  header{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:clamp(11px,1vw,14px);letter-spacing:.32em;text-transform:uppercase}
+  .brand{font-weight:800}
+  .meta{color:var(--tan);font-weight:400;text-align:right}
+  main{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;padding-bottom:clamp(16px,3vh,40px)}
+  .eyebrow{color:var(--ink);font-weight:800;letter-spacing:.38em;font-size:clamp(13px,1.6vw,24px);text-transform:uppercase;margin-bottom:clamp(6px,1.5vh,18px)}
+  .title{font-weight:800;font-size:min(15vw,26vh);line-height:.97;letter-spacing:-.02em}
+  .title span{display:block}
+  .sub{margin-top:clamp(14px,3vh,34px);max-width:36ch;color:rgba(255,250,240,.94);text-shadow:0 1px 14px rgba(25,20,60,.5);font-size:clamp(12px,1.15vw,17px);line-height:1.6;letter-spacing:.14em;text-transform:uppercase}
+
+  /* ---------- shutter button ---------- */
+  .shutter{--s:clamp(170px,19vw,260px);display:block;width:var(--s);height:var(--s);color:#fff;text-decoration:none;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .shutter:focus-visible{outline:2px solid #fff;outline-offset:8px}
+  .shutter svg{width:100%;height:100%;overflow:visible}
+  .ring text{font:600 12.5px "Outfit",sans-serif;fill:#fff;letter-spacing:4px}
+  .rim{fill:rgba(20,24,70,.35);stroke:rgba(255,255,255,.85);stroke-width:1.2}
+  .hole{fill:url(#holeGrad)}
+  .blade{fill:url(#bladeGrad);stroke:#5b3a14;stroke-width:.8}
+  .peek{font:800 15px "Outfit",sans-serif;fill:var(--cream);letter-spacing:2px}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid rgba(255,255,255,.3);margin:0 calc(-1 * clamp(18px,4vw,64px));overflow:hidden;white-space:nowrap}
+  .marquee-track{display:flex;width:max-content;padding:clamp(10px,1.6vh,16px) 0 max(clamp(10px,1.6vh,16px),env(safe-area-inset-bottom))}
+  .marquee-track span{font-size:clamp(12px,1.1vw,15px);letter-spacing:.35em;text-transform:uppercase;padding-right:.35em}
+  .marquee-track b{display:inline-block;width:.45em;height:.45em;background:var(--gold);transform:rotate(45deg);vertical-align:.15em;margin:0 1.4em}
+
+  @media (max-width:760px), (orientation:portrait) and (max-width:1100px){
+    main{grid-template-columns:1fr;align-content:center;gap:clamp(18px,4vh,40px)}
+    .shutter{justify-self:center;--s:min(48vw,26vh)}
+    header{flex-direction:column;align-items:flex-start;gap:.6em}
+    .meta{text-align:left;color:#fff;text-shadow:0 1px 8px rgba(25,20,60,.4)}
+    .sub{color:#2a2b4c;text-shadow:none} /* on phones the paragraph sits on the gold area */
+    .giant{font-size:min(70vh,110vw);right:-8vw}
+    .b3{right:-38vmax;top:-40vmax} /* keep the indigo blob in the corner so it doesn't drift under the text */
+  }
+  /* phones in landscape / very short screens: side-by-side, drop the paragraph */
+  @media (max-height:520px){
+    main{grid-template-columns:1fr auto;align-content:end;gap:1rem}
+    header{flex-direction:row;align-items:center}
+    .meta{text-align:right;color:var(--tan)}
+    .sub{display:none}
+    .title{font-size:min(12vw,23vh)}
+    .shutter{justify-self:end;--s:min(44vh,200px)}
+  }
+  @media (hover:none){.glow{display:none}}
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <div class="blobs" data-depth="-30">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true" data-depth="60">25</div>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="stage">
+    <header>
+      <div class="brand">Dream Factory</div>
+      <div class="meta">09 · Dez · 2026 — Arena Jockey</div>
+    </header>
+
+    <main>
+      <div class="copy" data-depth="-12">
+        <p class="eyebrow">25 anos. Obrigado.</p>
+        <h1 class="title"><span>QUE</span><span>NOITE.</span></h1>
+        <p class="sub">Celebramos juntos mais um ano de conquistas e sonhos que nos movem. Agora é hora de reviver cada momento.</p>
+      </div>
+
+      <!-- Link das fotos (pasta OneDrive da festa) -->
+      <a class="shutter" href="https://dreamfactorybr-my.sharepoint.com/:f:/g/personal/backoffice_dreamfactory_com_br/cgrNMEgsd9KkQ5BSaxI3AiguEgUDegUf07zr3lrvUnuHi86poQ" target="_blank" rel="noopener" aria-label="Ver as fotos da festa de 25 anos (abre em nova aba)">
+        <svg viewBox="-100 -100 200 200" aria-hidden="true">
+          <defs>
+            <path id="ringPath" d="M0,-82 a82,82 0 1,1 0,164 a82,82 0 1,1 0,-164"/>
+            <clipPath id="lens"><circle r="46"/></clipPath>
+            <linearGradient id="bladeGrad" gradientUnits="userSpaceOnUse" x1="-46" y1="-40" x2="0" y2="-10">
+              <stop offset="0" stop-color="#f3c766"/><stop offset=".55" stop-color="#c7892f"/><stop offset="1" stop-color="#7a4b1c"/>
+            </linearGradient>
+            <radialGradient id="holeGrad" cx=".35" cy=".35" r=".8">
+              <stop offset="0" stop-color="#5a62c0"/><stop offset="1" stop-color="#141943"/>
+            </radialGradient>
+          </defs>
+          <g class="ring"><text><textPath href="#ringPath" textLength="505" lengthAdjust="spacing">VER AS FOTOS • REVIVA A NOITE • 25 ANOS • </textPath></text></g>
+          <circle class="rim" r="56"/>
+          <g class="iris" clip-path="url(#lens)">
+            <circle class="hole" r="46"/>
+            <text class="peek" text-anchor="middle" dominant-baseline="central">FOTOS</text>
+            <g><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g transform="rotate(60)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g transform="rotate(120)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g transform="rotate(180)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g transform="rotate(240)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+            <g transform="rotate(300)"><path class="blade" d="M8.08,-14L-191.92,-14L-91.92,-187.21Z"/></g>
+          </g>
+        </svg>
+      </a>
+    </main>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
+        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
+      </div>
+    </div>
+  </div>
+  <div class="flash" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Observer.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  if (!window.gsap || !window.SplitText || !window.Observer) { root.classList.remove('js'); return; } // CDN failed: static page
+  gsap.registerPlugin(SplitText, Observer);
+
+  // Aperture: 6 identical blades, each = half-plane i minus half-plane i+1, so they tile as a pinwheel
+  // around a regular hexagon of apothem g (0 = closed). Each blade is a triangle with its tip on a hex vertex.
+  const blades = gsap.utils.toArray('.blade');
+  const REST = 14, OPEN = 36;
+  const aperture = { g: REST };
+  const drawIris = () => {
+    const x = aperture.g * 0.57735, y = -aperture.g;
+    const d = `M${x},${y}L${x - 200},${y}L${x - 100},${y - 173.21}Z`;
+    blades.forEach(b => b.setAttribute('d', d));
+  };
+  const iris = (gap, duration = .7, ease = 'power3.out') =>
+    gsap.to(aperture, { g: gap, duration, ease, overwrite: true, onUpdate: drawIris });
+
+  // Shutter click works with or without motion: link opens natively in a new tab, we just add the flash.
+  const shutter = document.querySelector('.shutter');
+  shutter.addEventListener('click', () => {
+    gsap.timeline()
+      .add(iris(0, .12, 'power4.in'))
+      .fromTo('.flash', { opacity: 0 }, { opacity: 1, duration: .06 })
+      .to('.flash', { opacity: 0, duration: 1.4, ease: 'power2.out' })
+      .add(iris(OPEN, 1, 'elastic.out(1,.6)'), .3);
+  });
+
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    // ---------- living background ----------
+    gsap.utils.toArray('.blob').forEach(b => gsap.to(b, {
+      x: () => gsap.utils.random(-14, 14) + 'vw', y: () => gsap.utils.random(-12, 12) + 'vh',
+      scale: () => gsap.utils.random(.85, 1.25), duration: () => gsap.utils.random(7, 13),
+      ease: 'sine.inOut', repeat: -1, yoyo: true, repeatRefresh: true
+    }));
+
+    const ring = gsap.to('.ring', { rotation: 360, svgOrigin: '0 0', duration: 20, ease: 'none', repeat: -1 });
+    const marquee = gsap.to('.marquee-track', { xPercent: -50, duration: 45, ease: 'none', repeat: -1 });
+
+    // ---------- intro: a camera flash, then the night develops ----------
+    // don't wait forever for Google Fonts on slow/blocked networks
+    const fontsReady = document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve();
+    fontsReady.then(() => {
+      const split = SplitText.create('.title', { type: 'lines,chars', mask: 'lines' });
+      gsap.set('.stage', { visibility: 'visible' });
+      aperture.g = 0; drawIris(); // lens starts closed, opens at the end of the intro
+      gsap.timeline({ defaults: { ease: 'expo.out' } })
+        .fromTo('.flash', { opacity: 1 }, { opacity: 0, duration: 1.6, ease: 'power2.out' }, 0)
+        .from('.bg', { scale: 1.35, duration: 2.6, ease: 'power3.out' }, 0)
+        .from('.giant', { yPercent: 35, opacity: 0, duration: 2.4 }, .2)
+        .from(split.chars, { yPercent: 120, rotate: 10, duration: 1.4, stagger: .055 }, .45)
+        .from('header > *, .eyebrow, .sub', { y: 24, autoAlpha: 0, duration: 1.2, stagger: .08 }, .9)
+        .from('.shutter svg', { scale: 0, rotation: -200, duration: 1.8, ease: 'back.out(1.5)' }, 1.1)
+        .add(iris(REST, 1.2, 'elastic.out(1,.5)'), 1.8)
+        .from('.marquee', { yPercent: 100, autoAlpha: 0, duration: 1.2 }, 1.3);
+    });
+
+    // ---------- pointer parallax + light ----------
+    const layers = gsap.utils.toArray('[data-depth]').map(el => ({
+      d: +el.dataset.depth,
+      x: gsap.quickTo(el, 'x', { duration: 1.4, ease: 'power3' }),
+      y: gsap.quickTo(el, 'y', { duration: 1.4, ease: 'power3' })
+    }));
+    const gx = gsap.quickTo('.glow', 'x', { duration: .9, ease: 'power3' });
+    const gy = gsap.quickTo('.glow', 'y', { duration: .9, ease: 'power3' });
+    const onMove = e => {
+      const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5;
+      layers.forEach(l => { l.x(nx * l.d); l.y(ny * l.d); });
+      gx(e.clientX); gy(e.clientY);
+    };
+    addEventListener('pointermove', onMove);
+
+    // ---------- magnetic shutter ----------
+    const mx = gsap.quickTo(shutter, 'x', { duration: .6, ease: 'power3' });
+    const my = gsap.quickTo(shutter, 'y', { duration: .6, ease: 'power3' });
+    const enter = () => {
+      iris(OPEN, .9, 'elastic.out(1,.55)');
+      // full turn (not 90°) so "FOTOS" always ends upright
+      gsap.to('.iris', { rotation: 360, svgOrigin: '0 0', duration: 1.4, ease: 'power3.out' });
+      gsap.to(ring, { timeScale: 5, duration: .6 });
+    };
+    const leave = () => {
+      iris(REST, .9);
+      gsap.to('.iris', { rotation: 0, svgOrigin: '0 0', duration: 1.2, ease: 'power3.out' });
+      gsap.to(ring, { timeScale: 1, duration: 1.2 });
+      mx(0); my(0);
+    };
+    const magnet = e => {
+      const r = shutter.getBoundingClientRect();
+      mx((e.clientX - r.left - r.width / 2) * .35);
+      my((e.clientY - r.top - r.height / 2) * .35);
+    };
+    // touch fires enter/leave on tap; keep those for mouse/pen so the breathing loop survives
+    shutter.addEventListener('pointerenter', e => e.pointerType !== 'touch' && enter());
+    shutter.addEventListener('pointerleave', e => e.pointerType !== 'touch' && leave());
+    shutter.addEventListener('pointermove', magnet);
+    shutter.addEventListener('focus', enter);
+    shutter.addEventListener('blur', leave);
+
+    // ---------- "scroll" without scroll: wheel/swipe energises the page ----------
+    const obs = Observer.create({
+      target: window, type: 'wheel,touch',
+      onChange: self => {
+        const boost = 1 + Math.min(Math.abs(self.deltaY || self.deltaX) / 8, 12);
+        gsap.to([marquee, ring], { timeScale: boost, duration: .25, overwrite: true });
+        gsap.to('.giant', { skewY: gsap.utils.clamp(-8, 8, self.deltaY / 6), duration: .4, overwrite: 'auto' });
+      },
+      onStop: () => {
+        gsap.to([marquee, ring], { timeScale: 1, duration: 1.4, overwrite: true });
+        gsap.to('.giant', { skewY: 0, duration: 1.2, ease: 'elastic.out(1,.4)' });
+      },
+      onStopDelay: .12
+    });
+
+    // ---------- touch devices: the iris breathes to invite a tap ----------
+    const breathe = matchMedia('(hover: none)').matches &&
+      gsap.to(aperture, { g: OPEN, onUpdate: drawIris, duration: 1.1, ease: 'power2.inOut', repeat: -1, yoyo: true, repeatDelay: 1.2, delay: 3.5 });
+
+    return () => { removeEventListener('pointermove', onMove); obs.kill(); breathe && breathe.kill(); };
+  });
+})();
+</script>
+</body>
+</html>
