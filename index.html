@@ -101,6 +101,22 @@
     .shutter{justify-self:end;--s:min(44vh,200px)}
   }
   @media (hover:none){.glow{display:none}}
+  /* big screens (4K TVs/monitors at 100%, ultrawides): scale everything from one unit instead of
+     fixed caps. --u = 1vw on 16:9, limited by height on ultrawides; at 1920x1080 it equals the
+     values above, so there is no jump at the breakpoint. */
+  @media (min-width:2000px){
+    :root{--u:min(1vw,1.778vh)}
+    .stage{padding:calc(var(--u)*2.29) calc(var(--u)*3.33) 0}
+    .marquee{margin:0 calc(var(--u)*-3.33)}
+    header{font-size:calc(var(--u)*.73);gap:calc(var(--u)*.83)}
+    main{gap:calc(var(--u)*1.67);padding-bottom:calc(var(--u)*2.08)}
+    .eyebrow{font-size:calc(var(--u)*1.25);margin-bottom:calc(var(--u)*.94)}
+    .sub{font-size:calc(var(--u)*.89);margin-top:calc(var(--u)*1.77)}
+    .shutter{--s:calc(var(--u)*13.5)}
+    .shutter:focus-visible{outline-width:calc(var(--u)*.1);outline-offset:calc(var(--u)*.42)}
+    .marquee-track{padding:calc(var(--u)*.83) 0}
+    .marquee-track span{font-size:calc(var(--u)*.78)}
+  }
 </style>
 </head>
 <body>
@@ -157,8 +173,8 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
-        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
+        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
+        <span>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b>Dream Factory 25 anos<b></b>Conquistas<b></b>Sonhos que nos movem<b></b>Arena Jockey<b></b>09.12.2026<b></b></span>
       </div>
     </div>
   </div>
@@ -209,7 +225,7 @@
     }));
 
     const ring = gsap.to('.ring', { rotation: 360, svgOrigin: '0 0', duration: 20, ease: 'none', repeat: -1 });
-    const marquee = gsap.to('.marquee-track', { xPercent: -50, duration: 45, ease: 'none', repeat: -1 });
+    const marquee = gsap.to('.marquee-track', { xPercent: -50, duration: 90, ease: 'none', repeat: -1 });
 
     // ---------- intro: a camera flash, then the night develops ----------
     // don't wait forever for Google Fonts on slow/blocked networks
